@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как выпустить миллионы строк кода, написанного агентами · визуальный конспект</title>
+<meta name="theme-color" content="#f5f0e8">
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style data-reading-theme="v1">
+/* Книжная тема дайджестов v1. Описание и примеры: reading-theme.md. Вставляет apply-reading-theme.py. */
+:root{
+  --bg:#f5f0e8; --card:#fffdf9; --ink:#2b2826; --muted:#6b655f; --faint:#9a938b;
+  --line:#e8dfd2; --accent:#b0603d; --accent-soft:#f7e4d7; --sage:#4d6a50; --sage-soft:#e3ede2;
+  --lav-soft:#ebe7f5; --sky-soft:#e2ecf3; --code:#f1eae0;
+  --r:22px; --gap:12px;
+  --sans:"Golos Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.62 var(--sans);overflow-wrap:break-word}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img{max-width:100%;height:auto}
+b,strong{font-weight:600}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);margin:0;letter-spacing:-.01em}
+h1{font-size:44px;line-height:1.1;font-weight:700;margin:6px 0 16px}
+h2{font-size:30px;line-height:1.15;font-weight:700}
+h3{font-size:24px;line-height:1.25;font-weight:700}
+h3 a{color:inherit}
+h4{font-size:18px;line-height:1.3;font-weight:600}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 7px}
+li::marker{color:var(--accent)}
+code,.k{font-family:var(--mono);font-size:.86em;background:var(--code);color:#5b4636;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+pre{background:var(--code);border-radius:12px;padding:12px 14px;overflow:auto;font-size:14px}
+pre code{background:none;padding:0}
+.accent,.em{color:var(--accent)}
+.hidden{display:none!important}
+[hidden]{display:none!important}
+#progress,.dot,.lk,.shot .zoom:not(button),.rv-hide{display:none!important}
+.rv{opacity:1!important;transform:none!important}
+
+/* Layout */
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+main{display:block}
+section{margin:0 auto}
+footer{text-align:center;color:var(--faint);font-size:14px;padding:48px 20px 64px}
+
+/* Navigation: one line, scrolls sideways on phones */
+nav{position:sticky;top:0;z-index:40;background:rgba(245,240,232,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:780px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;-webkit-overflow-scrolling:touch}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap;color:var(--muted);font-size:15px;padding:6px 12px;border-radius:999px}
+.nav-links a:hover{text-decoration:none;color:var(--ink)}
+.nav-links a.active{background:var(--accent-soft);color:var(--accent)}
+.nav-links small{color:var(--faint);margin-left:3px}
+
+/* Hero */
+.hero{padding-top:44px;padding-bottom:8px}
+header.hero:not(.wrap){max-width:none;padding-left:0;padding-right:0}
+.eyebrow{display:inline-block;color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.02em;margin:0 0 4px}
+.sub,.hero>.lead,.hero .wrap>.lead{font-size:19px;line-height:1.55;color:var(--muted);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{background:var(--card);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--muted)}
+.chip b{color:var(--ink)}
+
+/* Blocks: white rounded panels on pastel background */
+.talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.radar-wrap,.filtered{background:var(--card);border-radius:var(--r);padding:28px 32px;margin:0 0 var(--gap)}
+.talk .lab,.box h2{font-size:15px;font-weight:600;color:var(--accent);margin:0 0 8px;letter-spacing:0}
+.talk p:last-child,.box>*:last-child{margin-bottom:0}
+
+/* Section heads */
+.shead{display:flex;align-items:center;gap:12px;margin:56px 0 18px}
+.shead .num{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:16px}
+.shead .count{color:var(--faint);font-size:16px;font-weight:600}
+section>.lead,.wrap>.lead,.topic-intro .lead{color:var(--muted);font-size:17px;margin:-6px 0 18px}
+.topic-intro{margin:0}
+.grid,.tricks,.items,.watch{display:block}
+
+/* Card anatomy */
+.trick-head,.item-head,.card-top{display:block;margin:0 0 6px}
+.tnum{display:block;color:var(--faint);font-size:14px;font-weight:600;letter-spacing:.04em;margin:0 0 4px}
+.card-top{color:var(--faint);font-size:14px}
+.card-top span{margin-right:8px}
+.who,.byline,.card .meta,.date,.srcline{color:var(--muted);font-size:14.5px}
+.who,.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:8px 0 18px}
+.byline span{color:var(--faint)}
+.au{font-weight:600}
+.src-tag,.rt,.lbl{color:var(--faint)}
+.cat,.tag{display:inline-block;background:var(--lav-soft);color:#5a5470;border-radius:999px;padding:1px 10px;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.card .meta{background:none;padding:0;border-radius:0;margin:8px 0 6px}
+.orig{color:var(--faint);font-size:14.5px;font-style:italic;margin-bottom:12px}
+.lead-in,.gist,.copy p,.about p{font-size:17.5px}
+.problem{font-weight:400}
+.lab,.try-lab,.point-label,.flow-label,.apply-panel h4,.why b,.risk b,.gap b{display:block;font-size:15px;font-weight:600;color:var(--accent);margin:0 0 6px;letter-spacing:0;text-transform:none}
+.why b,.risk b,.gap b{display:inline;margin:0}
+.about,.key{margin:0 0 16px}
+.try,.apply-panel{background:var(--accent-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.try ul,.apply-panel ol{margin-bottom:0}
+.measure{color:var(--muted)}
+.key-point{display:block;background:var(--sage-soft);border-radius:16px;padding:16px 20px;margin:18px 0}
+.key-point .point-label{color:var(--sage)}
+.key-point strong{display:block;font-size:18px;line-height:1.4;margin:0 0 6px}
+.key-point p{margin:0;color:var(--ink)}
+.flow-block{margin:18px 0}
+.flow-label span{color:var(--faint);font-weight:400}
+.mini-flow{list-style:none;padding:0;counter-reset:none}
+.mini-flow li{display:flex;gap:12px;align-items:baseline}
+.flow-index{color:var(--accent);font-weight:700;font-size:14px;min-width:22px}
+.apply-caption{color:var(--muted)}
+.why,.risk,.gap{margin:14px 0}
+.risk,.gap{color:var(--muted)}
+.srcline{margin-top:10px}
+details{margin:16px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:15.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";}
+details[open] summary::before{content:"− ";}
+details[open] summary{margin-bottom:10px}
+summary span{display:none}
+dl{margin:0}
+dt{font-weight:600;color:var(--accent);font-size:15px;margin-top:10px}
+dd{margin:2px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px}
+.links a{font-weight:600}
+.links svg,.src svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-1px;margin-right:4px}
+
+/* Figures */
+figure{margin:20px 0;max-width:100%}
+.shot{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;margin-inline:auto}
+.shot img{display:block;width:auto;max-width:100%;height:auto;margin-inline:auto}
+.shot .badge{position:absolute;top:8px;left:8px;background:rgba(255,253,249,.92);color:var(--muted);font-size:12px;padding:2px 9px;border-radius:999px}
+button.zoom{all:unset;display:block;width:100%;cursor:zoom-in}
+button.zoom span{display:none}
+figcaption{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:8px}
+figcaption b{color:var(--ink)}
+.figbar{color:var(--muted);font-size:14px}
+
+/* Watch / radar / plan / meta */
+.watch-item h4{margin:0 0 4px}
+.watch-item .who{margin:4px 0 10px}
+.watch-item p:last-of-type{margin-bottom:8px}
+.watch-item .src{font-weight:600}
+.radar{margin:0;padding-left:20px}
+.radar li{margin-bottom:12px}
+.radar a{text-decoration:none!important}
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 18px;cursor:pointer;user-select:none}
+.check .box{width:22px;height:22px;flex:0 0 auto;border:2px solid var(--faint);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-top:2px;background:none;padding:0}
+.check .box svg{width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
+.check.done .box{background:var(--sage);border-color:var(--sage)}
+.check.done .box svg{opacity:1}
+.check.done .txt{color:var(--faint);text-decoration:line-through}
+.check .txt{flex:1}
+.check .when{color:var(--muted);font-size:13px;background:var(--sky-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.review-box label{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;cursor:pointer}
+.review-box label:last-child{margin-bottom:0}
+.review-box input[type=checkbox]{width:20px;height:20px;margin-top:4px;accent-color:var(--sage);flex:0 0 auto}
+.meta{font-size:14.5px;color:var(--muted)}
+.meta>div{margin-bottom:4px}
+.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.funnel{color:var(--muted)}
+.filtered{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14.5px;color:var(--muted)}
+.plan{background:var(--card);border-radius:var(--r);padding:24px 28px 24px 48px}
+.top5{padding-left:22px;margin:0}
+.top5 li span{display:block;color:var(--muted);font-size:15px}
+.toc{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.toc b{color:var(--faint);font-weight:600}
+
+/* Search and filters */
+.toolbar,.tools-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.search-label{display:block;width:100%}
+.search-label span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type=search],.search{width:100%;flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+.flt,.reset{font:inherit;font-size:14.5px;border:0;border-radius:999px;padding:7px 14px;background:var(--bg);color:var(--muted);cursor:pointer}
+.box .flt{background:var(--bg)}
+.flt.on{background:var(--accent);color:#fff}
+.reset{background:none;color:var(--accent);font-weight:600}
+.result,.found,.empty{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+
+/* Desktop sidebar (AI Engineering list) */
+.side{display:none}
+@media (min-width:1320px){
+  .side{display:block;position:fixed;left:24px;top:84px;width:250px;max-height:calc(100vh - 110px);overflow:auto;font-size:13.5px;line-height:1.4;scrollbar-width:thin}
+  .side ol{padding-left:22px;margin:0}
+  .side li{margin-bottom:8px}
+  .side a{color:var(--muted)}
+}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:200;background:rgba(43,40,38,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:64px 16px 32px;overflow:auto;cursor:zoom-out}
+#lb.on,#lb.open{display:flex}
+#lb img{max-width:94vw;max-height:78vh;border-radius:12px;background:#fff}
+#lbbox,.lbinner{max-width:94vw;background:#fff;border-radius:12px;overflow:auto;max-height:calc(100vh - 140px)}
+#lbbox img,.lbinner img{display:block;width:100%;height:auto;max-width:100%;max-height:none;border-radius:0}
+#lb .lbcap{color:#f5f0e8;font-size:14.5px;line-height:1.5;margin-top:14px;max-width:760px;text-align:center}
+#lb .lbbtn,#lb .lbsrc{margin-top:12px;display:inline-flex;gap:8px;align-items:center;background:var(--card);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px}
+#lb .lbbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#lb .close{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:26px;line-height:44px;text-align:center;cursor:pointer;padding:0}
+
+/* Phones */
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .hero{padding-top:28px}
+  h1{font-size:31px}
+  h2{font-size:25px}
+  h3{font-size:21px}
+  .sub,.hero>.lead,.hero .wrap>.lead{font-size:17px}
+  .talk,.box,.review-box,.watch-item,.meta,.funnel,.trick,.item,.card,.filtered{padding:20px 18px;border-radius:18px}
+  .try,.apply-panel,.key-point{padding:14px 16px;margin-left:-4px;margin-right:-4px}
+  .lead-in,.gist,.copy p,.about p{font-size:17px}
+  .shead{margin-top:40px}
+  .plan{padding:20px 18px 20px 38px}
+  .nav-in{padding:8px 12px;gap:10px}
+  .brand{font-size:14px}
+  .check{padding:12px 14px}
+  .check{flex-wrap:wrap}
+  .check .when{margin-left:34px}
+  figure{margin:16px -6px}
+  article .about,article .key{padding:0!important;background:none!important;border:0!important}
+}
+</style>
+<style data-page>
+  .wrap{max-width:900px}
+  section{padding-bottom:8px}
+
+  .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--gap);align-items:stretch;margin-top:8px}
+  .thesis-card{background:var(--card);border-radius:var(--r);padding:26px 28px}
+  .thesis-card .lab{font-size:15px;font-weight:600;color:var(--accent);margin-bottom:8px}
+  .thesis-card p{font-size:19px;line-height:1.5;font-weight:500;margin:0}
+  .thesis-card .accent{color:var(--accent);font-weight:600}
+  .cover{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--card);min-height:220px}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover .ribbon{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(255,253,249,.94);color:var(--ink);font-size:15px;font-weight:600;padding:10px 14px;border-radius:12px;min-height:44px;display:flex;align-items:center;gap:8px}
+  .watch-btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:12px 20px;border-radius:999px;text-decoration:none;min-height:44px}
+  .watch-btn:hover{opacity:.92}
+
+  .src{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap;text-decoration:none}
+  .shead .src{margin-left:auto}
+  .tc{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:8px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:28px}
+  .tc:hover{text-decoration:underline}
+
+  .grid{display:grid;gap:var(--gap)}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .grid .card{margin:0;padding:22px 24px}
+  .card h3{font-size:19px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .card h3 .ic{width:32px;height:32px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto}
+  .card p{margin:0 0 10px;color:var(--muted)}
+  .card p:last-child{margin-bottom:0}
+  .card strong{color:var(--ink)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .block{margin-top:22px}
+  .prose{background:var(--card);border-radius:var(--r);padding:22px 26px}
+  .prose p{margin:0 0 12px}
+  .prose p:last-child{margin-bottom:0}
+
+  .canvas{background:var(--card);border-radius:var(--r);padding:16px;max-width:460px;margin-left:auto;margin-right:auto}
+  .canvas svg{width:100%;height:auto;display:block}
+  svg text{font-family:var(--sans)}
+  .cap-hand{font-size:14.5px;color:var(--muted);text-align:center;padding:8px 0 2px}
+
+  .code{background:var(--code);border-radius:14px;overflow:hidden;margin:0}
+  .code pre{margin:0;padding:14px 16px;overflow:auto;font-family:var(--mono);font-size:14px;line-height:1.6;color:#4a3a2e;background:none;border-radius:0}
+
+  .tbl-wrap{overflow-x:auto;border-radius:14px}
+  .tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden}
+  .tbl th,.tbl td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl th{background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:600}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl .good{color:var(--sage);font-weight:600}
+  .tbl .bad{color:var(--accent);font-weight:600}
+
+  .fig{margin:0}
+  .fig .shot{max-width:696px;margin-left:auto;margin-right:auto}
+  .fig figcaption{font-size:15px;color:var(--muted);margin-top:8px;max-width:696px;margin-left:auto;margin-right:auto}
+  .fig figcaption b{color:var(--ink)}
+  .watch{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+
+  .prompt{background:#24211f;color:#f3ede6;border-radius:16px;padding:16px 18px;font-family:var(--mono);font-size:14.5px;line-height:1.55}
+  .prompt .meta{color:#b9afa5;font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .prompt .u::before{content:"❯ ";color:#e07a54}
+  .prompt .a{color:#cfc6bc;margin-top:8px}
+  .prompt .a::before{content:"● ";color:#cfc6bc}
+  .prompt .act{color:#ef8a66;margin-top:8px}
+  .prompt-ru{font-size:15px;color:var(--muted);margin-top:8px}
+
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+  .quote{background:var(--card);border-radius:18px;padding:20px 22px;border-left:4px solid var(--accent-soft)}
+  .quote .q{font-size:18px;line-height:1.45;font-weight:500}
+  .quote .orig{font-size:14px;color:var(--muted);margin-top:8px;font-style:italic}
+  .quote .m{margin-top:10px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+  .tl{position:relative;padding-left:28px}
+  .tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .tl-item{position:relative;background:var(--card);border-radius:18px;padding:16px 20px;margin-bottom:var(--gap)}
+  .tl-item::before{content:"";position:absolute;left:-26px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tl-item.big::before{background:var(--accent)}
+  .tl-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .tl-head h4{font-size:17px;margin:0}
+  .tl-item p{margin:6px 0 0;color:var(--muted)}
+  .tl-thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .tl-thumbs .shot{width:200px;flex:0 0 auto}
+
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+  .fact{background:var(--card);border-radius:18px;padding:18px 14px;text-align:center}
+  .fact .n{font-size:28px;font-weight:700;color:var(--accent);line-height:1.15}
+  .fact .l{font-size:14px;color:var(--muted);margin-top:4px}
+
+  .ver{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .ver .v{background:var(--card);border-radius:16px;padding:14px 14px}
+  .ver .v .k{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:700}
+  .ver .v h4{font-size:16px;margin:4px 0 6px}
+  .ver .v p{font-size:14.5px;color:var(--muted);margin:0}
+  .ver .v.ship{background:var(--sage-soft)}
+
+  .note{font-size:15px;color:var(--muted);background:var(--sky-soft);border-radius:14px;padding:14px 18px;margin-top:16px}
+  .note b{color:var(--ink)}
+  .checks{grid-template-columns:1fr 1fr}
+
+  @media(max-width:840px){
+    .hero-grid,.g2,.g3,.split,.quotes,.checks{grid-template-columns:1fr}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .ver{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:560px){
+    .tl-thumbs .shot{width:100%}
+    .thesis-card{padding:20px 18px}
+    .canvas{padding:10px}
+    .prose{padding:18px 18px}
+    .ver{grid-template-columns:1fr}
+    .tbl{font-size:14px}
+    .tbl th,.tbl td{padding:9px 10px}
+  }
+</style>
+
+<style data-visual-html-responsive="v1">
+:root {
+  --page-gutter: 22px;
+  --gutter: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: visible !important;
+}
+
+.wrap,
+.nav-in,
+footer,
+[data-mobile-container] {
+  width: 100% !important;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter) !important;
+}
+
+section {
+  scroll-margin-top: 70px;
+}
+
+.grid > *,
+.hero-grid > *,
+.split > *,
+.quotes > *,
+.checks > *,
+.facts > *,
+.tools > *,
+.debate > *,
+.nav-links,
+.navlinks,
+.shead > *,
+.sec-head > *,
+.tl-item,
+.timeline > *,
+[data-mobile-stack] > * {
+  min-width: 0;
+}
+
+img,
+video,
+audio,
+canvas,
+iframe,
+figure {
+  max-width: 100% !important;
+}
+
+img,
+video,
+canvas {
+  height: auto;
+}
+
+video,
+audio,
+iframe {
+  display: block;
+  width: 100% !important;
+}
+
+iframe {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+svg {
+  max-width: 100%;
+}
+
+pre,
+table,
+.tbl,
+[data-mobile-scroll] {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+table,
+.tbl {
+  display: block;
+}
+
+[data-mobile-scroll] > svg {
+  width: 640px !important;
+  min-width: 640px !important;
+  max-width: none !important;
+  height: auto;
+}
+
+.k,
+.srcline,
+.srcline code,
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.tc,
+.t,
+.timecode,
+.trick-head h3,
+.item-head h3,
+.check .txt,
+.talk p,
+.trick p,
+.trick li,
+.item p,
+.item li,
+.card p,
+.card li,
+.quote .q,
+.quote .ru,
+blockquote .ru,
+.tl-item p,
+.timeline p,
+.deb li,
+.callout,
+.fact .d,
+.tool .desc,
+[data-mobile-copy],
+[data-mobile-copy] p,
+[data-mobile-copy] li,
+[data-mobile-copy] dd,
+[data-mobile-wrap],
+code:not(pre code),
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.eyebrow,
+.chip,
+.pill,
+.tag,
+.au,
+.src,
+.links .src {
+  max-width: 100%;
+}
+
+.src,
+.links .src {
+  white-space: normal !important;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: 18px;
+    --gutter: 18px;
+    --radius: 14px;
+  }
+
+  .nav-in,
+  nav .wrap {
+    min-height: 60px;
+    height: auto !important;
+    gap: 8px !important;
+    padding-block: 8px !important;
+  }
+
+  .brand,
+  .navbrand {
+    display: none !important;
+  }
+
+  .nav-links,
+  .navlinks {
+    width: 100%;
+    margin-left: 0 !important;
+    padding-bottom: 2px;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .nav-links::-webkit-scrollbar,
+  .navlinks::-webkit-scrollbar {
+    display: block;
+    height: 2px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  [data-seek] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  nav a,
+  a.src,
+  a.tc,
+  a.t,
+  a.timecode,
+  a.btn,
+  button,
+  [role="button"],
+  .lbbtn,
+  #lb .close,
+  .lightbox .close,
+  a[data-seek],
+  button[data-seek],
+  span[data-seek] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links a,
+  .navlinks a {
+    flex: 0 0 auto;
+    padding: 9px 8px !important;
+  }
+
+  section {
+    padding-block: 52px 36px !important;
+    scroll-margin-top: 56px !important;
+  }
+
+  header.hero,
+  .hero {
+    padding-block: 24px 24px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 8vw, 36px) !important;
+    line-height: 1.1;
+    margin-top: 18px;
+  }
+
+  .g2,
+  .g3,
+  .g4,
+  .grid:not(.g2):not(.g3):not(.g4),
+  .hero-grid,
+  .split,
+  .quotes,
+  .checks,
+  .facts,
+  .tools,
+  .debate,
+  [data-mobile-stack="grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [data-mobile-stack="flex"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]):has(> svg[viewBox]) {
+    max-width: 100%;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .canvas:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]),
+  figure:not([data-mobile-diagram="reflow"]) > svg[viewBox]:not([data-mobile-diagram="reflow"]) {
+    width: 640px !important;
+    min-width: 640px !important;
+    max-width: none !important;
+    height: auto;
+  }
+
+  .talk,
+  .trick,
+  .item,
+  .card,
+  .quote,
+  .fact,
+  .check:not(ul),
+  .check > li,
+  .deb,
+  .thesis,
+  .thesis-card,
+  blockquote,
+  .callout,
+  [data-mobile-card] {
+    padding: 20px 18px !important;
+  }
+
+  blockquote {
+    margin-inline: 0 !important;
+  }
+
+  .trick-head,
+  .item-head,
+  .shead,
+  .sec-head,
+  .code .bar,
+  .tl-head,
+  blockquote footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .shead,
+  .sec-head {
+    align-items: flex-start;
+    margin-bottom: 20px !important;
+  }
+
+  .shead h2,
+  .sec-head h2 {
+    font-size: 24px !important;
+  }
+
+  .shead .src,
+  .sec-head .src {
+    margin-left: 0 !important;
+  }
+
+  .trick-head .tnum,
+  .item-head .tnum {
+    min-width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .trick-head h3,
+  .item-head h3 {
+    padding-top: 4px;
+    font-size: 20px;
+  }
+
+  .who {
+    padding-left: 0;
+  }
+
+  .about,
+  .key,
+  .try,
+  .risk {
+    padding: 15px 16px;
+  }
+
+  .hero .sub,
+  .hero .lede,
+  .hero .lead,
+  .lead,
+  .lede,
+  .sec-sub,
+  .talk p,
+  .trick p,
+  .trick li,
+  .item p,
+  .item li,
+  .card p,
+  .card li,
+  .quote .q,
+  .quote .ru,
+  blockquote .ru,
+  .tl-item p,
+  .timeline p,
+  .check .txt,
+  .check > li,
+  .deb li,
+  .callout,
+  .fact .d,
+  .tool .desc,
+  .watch-item p,
+  [data-mobile-copy],
+  [data-mobile-copy] p,
+  [data-mobile-copy] li,
+  [data-mobile-copy] dd {
+    font-size: 16px !important;
+  }
+
+  .fact {
+    align-items: flex-start;
+  }
+
+  .fact .v {
+    min-width: 0 !important;
+  }
+
+  .tl {
+    padding-left: 24px;
+  }
+
+  .tl-thumbs .shot {
+    width: 100% !important;
+  }
+
+  .links {
+    align-items: stretch;
+  }
+
+  .links .src {
+    min-height: 44px;
+    padding: 9px 11px;
+  }
+
+  .check:not(ul) {
+    flex-wrap: wrap;
+  }
+
+  .check .txt {
+    flex: 1 1 220px;
+  }
+
+  #lb,
+  .lightbox {
+    padding: 16px !important;
+  }
+
+  footer {
+    padding-block: 36px 60px !important;
+  }
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span class="dot"></span>bun compile</div>
+    <div class="nav-links">
+      <a href="#tldr">Суть</a>
+      <a href="#task">Задача</a>
+      <a href="#rust">Почему не Rust</a>
+      <a href="#tests">Тесты</a>
+      <a href="#modes">Режимы</a>
+      <a href="#versions">Пять версий</a>
+      <a href="#agents">Субагенты</a>
+      <a href="#trust">Доверие</a>
+      <a href="#numbers">Цифры</a>
+      <a href="#day">Работа человека</a>
+      <a href="#lessons">Уроки</a>
+      <a href="#timeline">Таймлайн</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <span class="eyebrow">● Доклад · AI Engineer Code Summit · YouTube</span>
+  <h1>Как выпустить миллионы строк кода, написанного агентами</h1>
+  <p class="sub">Jarred Sumner, создатель Bun, рассказывает, как за 46 дней агенты пять раз переписали AOT-компилятор для Bun и почему он доверяет результату.</p>
+  <div class="chips">
+    <span class="chip">🎤 <b>Jarred Sumner</b>, Anthropic</span>
+    <span class="chip">⏱ <b>22:29</b></span>
+    <span class="chip">▶️ YouTube · AI Engineer</span>
+    <span class="chip">👁 64 165 просмотров</span>
+    <span class="chip">📅 24.11.2026</span>
+  </div>
+  <div class="hero-grid">
+    <div class="thesis-card">
+      <div class="lab">Главный тезис</div>
+      <p>Способ сборки большого проекта с агентами определяется тем, <span class="accent">как вы проверите результат</span>. Если тесты написаны до проекта и модель не может их подогнать, агентский код можно выпускать даже в объёме миллионов строк.</p>
+      <a class="watch-btn" href="https://www.youtube.com/watch?v=TvsF67C2F54" target="_blank" rel="noopener">▶ Смотреть на YouTube</a>
+    </div>
+    <a class="cover" href="https://www.youtube.com/watch?v=TvsF67C2F54" target="_blank" rel="noopener">
+      <img src="thumbnail.jpg" alt="Постер доклада Jarred Sumner на AI Engineer Code Summit">
+      <div class="ribbon">▶ Открыть видео на YouTube ↗</div>
+    </a>
+  </div>
+</header>
+
+<section id="tldr" class="wrap">
+  <div class="shead rv"><span class="num">TL;DR</span><h2>Суть за минуту</h2></div>
+  <div class="grid g2">
+    <div class="card rv"><h3><span class="ic">⚙️</span>Что построили</h3><p>Ahead-of-time компилятор для Bun: команда <code>bun compile</code> переводит TypeScript в машинный код до запуска. PR занял несколько миллионов строк, компилятор пережил пять переписываний за 46 дней. Claude Code с ним стартует в <strong>2,2 раза быстрее</strong> и занимает в <strong>4,4 раза меньше памяти</strong>.</p></div>
+    <div class="card rv"><h3><span class="ic">🦀</span>Почему не Rust</h3><p>Сам Bun команда уже переписала на Rust: его тесты запускают Bun как внешний процесс. Тесты Claude Code импортируют исходники, их пришлось бы переписать. <strong>Переписанным тестам нельзя доверять</strong>, поэтому ускорили сам JavaScript.</p></div>
+    <div class="card rv"><h3><span class="ic">🧪</span>Почему этому коду верят</h3><p>Опора на тесты, написанные до проекта: test262, WebKit, Node.js, Bun и Claude Code. 62 858 из них дают тот же результат, что и JIT. Любая программа должна выдавать одинаковый вывод в трёх режимах. Сверху работают фаззеры.</p></div>
+    <div class="card rv"><h3><span class="ic">🧭</span>Что делает человек</h3><p>Около 5 500 сообщений за 46 дней, чаще всего «continue». Главная работа — наводящие вопросы: зачем мы это делаем, нельзя ли быстрее. Модель сама придумывает себе ограничения и <strong>недооценивает свои возможности</strong>.</p></div>
+  </div>
+</section>
+
+<section id="task" class="wrap">
+  <div class="shead rv"><span class="num">01</span><h2>Задача: компилировать заранее, а не на ходу</h2><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=0s" target="_blank" rel="noopener">0:00</a></div>
+  <div class="prose rv">
+    <p>Bun — JavaScript-рантайм, на котором работает Claude Code. Летом 2026 года команда переписала Bun на Rust. Осенью Jarred взялся за проект ещё крупнее: компилятор, который переводит код в машинный заранее, чтобы не платить за JIT во время работы программы. На слайде <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=49s" target="_blank" rel="noopener">0:49</a> это выглядит как лестница задач для моделей: в 2021 году автодополнение строки, в 2023-м тесты, в 2025-м «исправь баг и открой PR», затем переписать Bun на Rust и, наконец, построить AOT-компилятор JavaScript.</p>
+    <p>Стартовый промпт после обсуждения звучал так: Claude Code должен потреблять гораздо меньше памяти и работать быстрее, менять можно WebKit или Bun. Bun использует JavaScriptCore — движок из WebKit.</p>
+    <p>Почему именно компилятор: в типичном JavaScript-приложении примерно половина процессорного времени уходит на компиляцию кода по требованию. По словам Jarred, многие переписывают JavaScript на Rust или Go именно из-за сочетания JIT и однопоточности. Для облачного Claude Code, например в iOS-приложении, это особенно дорого: каждая сессия заново компилирует один и тот же код. Запуск Claude Code в JIT занимает 430 мс и 158 МБ на Linux x64.</p>
+  </div>
+  <div class="canvas rv block" data-mobile-diagram="reflow">
+    <svg viewBox="0 0 320 236" role="img" aria-label="Схема: JIT компилирует по ходу выполнения, AOT компилирует до запуска" data-mobile-diagram="reflow">
+      <text x="0" y="22" font-size="18" font-weight="700" fill="var(--ink)">JIT: компиляция на ходу</text>
+      <rect x="0" y="36" width="320" height="38" rx="8" fill="var(--bg)"/>
+      <rect x="0" y="36" width="22" height="38" rx="6" fill="var(--accent)"/>
+      <rect x="56" y="36" width="18" height="38" rx="6" fill="var(--accent)"/>
+      <rect x="112" y="36" width="24" height="38" rx="6" fill="var(--accent)"/>
+      <rect x="172" y="36" width="16" height="38" rx="6" fill="var(--accent)"/>
+      <rect x="232" y="36" width="22" height="38" rx="6" fill="var(--accent)"/>
+      <rect x="290" y="36" width="16" height="38" rx="6" fill="var(--accent)"/>
+      <text x="0" y="116" font-size="18" font-weight="700" fill="var(--accent)">AOT: компиляция до запуска</text>
+      <rect x="0" y="130" width="100" height="38" rx="8" fill="var(--accent)"/>
+      <text x="50" y="155" font-size="16" font-weight="600" fill="#fff" text-anchor="middle">Compile</text>
+      <path d="M104 149 L120 149" stroke="var(--muted)" stroke-width="2"/>
+      <path d="M114 143 L122 149 L114 155" fill="none" stroke="var(--muted)" stroke-width="2"/>
+      <rect x="128" y="130" width="192" height="38" rx="8" fill="var(--bg)"/>
+      <text x="224" y="155" font-size="16" font-weight="600" fill="var(--ink)" text-anchor="middle">Run</text>
+      <rect x="0" y="196" width="16" height="16" rx="4" fill="var(--accent)"/>
+      <text x="24" y="209" font-size="15" fill="var(--muted)">компиляция</text>
+      <rect x="128" y="196" width="16" height="16" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+      <text x="152" y="209" font-size="15" fill="var(--muted)">ваш код работает</text>
+    </svg>
+    <div class="cap-hand">Схема конспекта по слайду <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=206s" target="_blank" rel="noopener">3:26</a></div>
+  </div>
+  <div class="grid g2 block">
+    <div class="rv">
+      <div class="prompt"><div class="meta"><span>Claude Code · ~/code/WebKit</span><span>Sep 27</span></div>
+        <div class="u">How do we get Go-like memory usage in claude code with sound AoT? It should be like 30 MB footprint on start instead of like 160 MB</div></div>
+      <div class="prompt-ru">Промпт со слайда <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=307s" target="_blank" rel="noopener">5:07</a>: цель — около 30 МБ при старте вместо 160 МБ, как у программ на Go.</div>
+    </div>
+    <div class="card rv" style="margin:0"><h3><span class="ic">🔮</span>Типы как предсказания</h3><p>Типы TypeScript не обязаны быть верными. Поэтому компилятор считает их <strong>предсказаниями</strong> и не доверяет им слепо <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=385s" target="_blank" rel="noopener">6:25</a>. Если удаётся доказать, что значение всегда одного типа (мономорфно), обращение к свойству становится прямым доступом к полю. Иначе нужна проверка на каждом обращении и немного inline caching.</p><p>Слайд <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=403s" target="_blank" rel="noopener">6:43</a>: модели хорошо пишут компиляторы, потому что компиляторы очень легко тестировать.</p></div>
+  </div>
+</section>
+
+<section id="rust" class="wrap">
+  <div class="shead rv"><span class="num">02</span><h2>Почему не переписали Claude Code на Rust</h2><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=237s" target="_blank" rel="noopener">3:57</a></div>
+  <p class="lead rv">Команда Bun умеет переписывать: сам Bun она перевела с Zig на Rust. Решение против Rust для Claude Code определили тесты.</p>
+  <div class="split">
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-0417-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=257s" data-cap="Тесты Bun запускают бинарник bun как внешний процесс. Один и тот же набор проходит и на версии на Zig, и на версии на Rust; ни один тест не пропущен и не удалён.">
+        <img src="frames/f-0417-slide.png" alt="Слайд Bun's tests run bun: код теста bun install и две плашки pass для Bun in Zig и Bun in Rust" loading="lazy">
+      </div>
+      <figcaption><b>Тесты Bun запускают bun.</b> Тест вызывает <code>bun install</code> через <code>Bun.spawn</code> и проверяет код выхода, поэтому ему всё равно, на чём написан Bun. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=257s" target="_blank" rel="noopener">▶ 4:17</a></figcaption>
+    </figure>
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-0439-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=279s" data-cap="Тесты Claude Code импортируют функции из исходников на TypeScript. Ни один из них не запустится на версии на Rust, а переписывать набор тестов рискованно.">
+        <img src="frames/f-0439-slide.png" alt="Слайд Claude Code's tests import its source code: тест импортирует wrapText из ../src/wrapText" loading="lazy">
+      </div>
+      <figcaption><b>Тесты Claude Code импортируют исходники.</b> Тест берёт <code>wrapText</code> из <code>../src/wrapText</code>. При переписывании на Rust тесты пришлось бы портировать, и они перестали бы быть независимой проверкой. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=279s" target="_blank" rel="noopener">▶ 4:39</a></figcaption>
+    </figure>
+  </div>
+  <div class="block rv">
+    <div class="tbl-wrap" data-mobile-scroll>
+    <table class="tbl">
+      <tr><th>Как проверить?</th><th>Bun на Rust</th><th>Claude Code на Rust</th><th>bun compile</th></tr>
+      <tr><td>Тесты</td><td class="good">уже есть</td><td class="bad">сначала переписать</td><td class="good">уже есть</td></tr>
+      <tr><td>С чем сравнивать</td><td class="good">Bun на Zig</td><td class="bad">сложнее</td><td class="good">с JIT</td></tr>
+      <tr><td>Фаззинг</td><td class="good">любой парсер</td><td class="bad">меньше доверия</td><td class="good">любая программа</td></tr>
+    </table>
+    </div>
+    <div class="cap-hand">Таблица со слайда <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=411s" target="_blank" rel="noopener">6:51</a></div>
+  </div>
+  <div class="note rv"><b>Вывод автора:</b> раз переписывать Claude Code слишком рискованно, проще сделать быстрее сам JavaScript. Так появилась идея AOT-компилятора внутри Bun.</div>
+</section>
+
+<section id="tests" class="wrap">
+  <div class="shead rv"><span class="num">03</span><h2>Тесты, которые появились раньше проекта</h2><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=417s" target="_blank" rel="noopener">6:57</a></div>
+  <div class="prose rv">
+    <p>Для компилятора почти не нужно писать тесты с нуля, хотя команда пишет их много. Главное — существующие наборы: тесты Bun, WebKit, test262 (официальный набор тестов стандарта JavaScript) и тесты Claude Code. Кроме того, собственный test runner Bun научили работать в AOT-режиме. Агент не мог подогнать эти тесты под свой код, потому что они существовали до проекта.</p>
+    <p>Часть тестов падает из-за двух намеренных несовместимостей. Обе защищают от prototype pollution — атак через запись свойств в <code>Object.prototype</code>. Компилятор такую запись запрещает, и это заодно помогает производительности.</p>
+  </div>
+  <div class="split block">
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-0749-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=469s" data-cap="62 858 тестов, написанных до проекта, дают в AOT тот же результат, что и в JIT. Отказы в основном связаны с изменением встроенных объектов; 678 тестов Node.js нельзя запустить внутри исполняемого файла.">
+        <img src="frames/f-0749-slide.png" alt="Таблица 62,858 tests match the JIT по наборам test262, WebKit, Node.js и Bun" loading="lazy">
+      </div>
+      <figcaption><b>62 858 тестов совпадают с JIT.</b> test262: 49 473 совпали, 0 расхождений. WebKit: 8 624 и 8 расхождений. Node.js: 2 894 и 0. Bun: 1 867 и 3. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=469s" target="_blank" rel="noopener">▶ 7:49</a></figcaption>
+    </figure>
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-0816-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=496s" data-cap="Любая программа на JavaScript становится тестом: bun run app.ts (JIT), bun compile app.ts (AOT) и bun compile app.js (AOT без типов) должны выдать одинаковый результат. CI прогоняет 18 454 таких программ на каждом pull request.">
+        <img src="frames/f-0816-slide.png" alt="Слайд Any JavaScript program is a test: три режима запуска дают одинаковый результат 6" loading="lazy">
+      </div>
+      <figcaption><b>Любая программа — тест.</b> Одну программу запускают в JIT, в AOT и в AOT без типов. Совпадение вывода подтверждает корректность для этой программы; CI проверяет 18 454 программ на каждом PR. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=496s" target="_blank" rel="noopener">▶ 8:16</a></figcaption>
+    </figure>
+  </div>
+  <div class="note rv"><b>Почему задача подходит агентам:</b> проверку можно масштабировать. Claude пишет генераторы кода для фаззинга разных шаблонов, и сравнение трёх режимов ловит много ошибок без участия человека <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=498s" target="_blank" rel="noopener">8:18</a>.</div>
+  <div class="facts block">
+    <div class="fact rv"><div class="n">46</div><div class="l">дней работы</div></div>
+    <div class="fact rv"><div class="n">+14,7&nbsp;млн</div><div class="l">добавленных строк</div></div>
+    <div class="fact rv"><div class="n">−10,2&nbsp;млн</div><div class="l">удалённых строк</div></div>
+    <div class="fact rv"><div class="n">1,1&nbsp;млн</div><div class="l">строк в самом компиляторе, остальное в основном тесты</div></div>
+  </div>
+  <p class="cap-hand rv">Слайд «46 days» <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=534s" target="_blank" rel="noopener">8:54</a>: точные значения +14 742 060 и −10 160 904 строк. Объём вырос ещё и потому, что компилятор переписывали пять раз.</p>
+</section>
+
+<section id="modes" class="wrap">
+  <div class="shead rv"><span class="num">04</span><h2>Три режима работы с агентами</h2><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=553s" target="_blank" rel="noopener">9:13</a></div>
+  <div class="grid g3">
+    <div class="card rv"><h3><span class="ic">🧱</span>Большие пакеты</h3><p>Сначала агенты пишут много кода сразу. На этом этапе <strong>сборка одна</strong>: если собирать после каждого изменения, всё время уйдёт на компиляцию и ожидание ошибок.</p></div>
+    <div class="card rv"><h3><span class="ic">🔁</span>Долгая непрерывная работа</h3><p>Когда код написан, начинается доводка: исправить, собрать, прогнать тесты, убедиться, что всё действительно работает. Здесь <strong>много сборок</strong> и много отдельных агентов.</p></div>
+    <div class="card rv"><h3><span class="ic">📊</span>Контроль хода</h3><p>Одна и та же таблица метрик каждый час. Без неё в проекте такого размера трудно понять, что происходит.</p></div>
+  </div>
+</section>
+
+<section id="versions" class="wrap">
+  <div class="shead rv"><span class="num">05</span><h2>Пять версий компилятора за 46 дней</h2><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=614s" target="_blank" rel="noopener">10:14</a></div>
+  <p class="lead rv">На слайде <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=108s" target="_blank" rel="noopener">1:48</a> показаны 28 547 агентов: каждая точка — агент, каждый цвет — версия компилятора. Почти выпущенную версию пришлось переписать из-за долгой сборки.</p>
+  <div class="canvas rv" data-mobile-diagram="reflow">
+    <svg viewBox="0 0 320 480" role="img" aria-label="Эволюция пяти версий компилятора" data-mobile-diagram="reflow">
+      <path d="M22 30 L22 450" stroke="var(--line)" stroke-width="3"/>
+      <g>
+        <circle cx="22" cy="34" r="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="22" y="40" font-size="16" font-weight="700" fill="var(--accent)" text-anchor="middle">1</text>
+        <text x="50" y="30" font-size="19" font-weight="700" fill="var(--ink)">Через bytecode</text>
+        <text x="50" y="53" font-size="17" fill="var(--muted)">Claude Code занял 1 036 МБ;</text>
+        <text x="50" y="73" font-size="17" fill="var(--muted)">почти не быстрее JIT</text>
+      </g>
+      <g>
+        <circle cx="22" cy="130" r="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="22" y="136" font-size="16" font-weight="700" fill="var(--accent)" text-anchor="middle">2</text>
+        <text x="50" y="126" font-size="19" font-weight="700" fill="var(--ink)">Вопрос «зачем bytecode?»</text>
+        <text x="50" y="149" font-size="17" fill="var(--muted)">ответ агента привёл</text>
+        <text x="50" y="169" font-size="17" fill="var(--muted)">ко второй версии</text>
+      </g>
+      <g>
+        <circle cx="22" cy="226" r="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="22" y="232" font-size="16" font-weight="700" fill="var(--accent)" text-anchor="middle">3</text>
+        <text x="50" y="222" font-size="19" font-weight="700" fill="var(--ink)">Type checker в Bun</text>
+        <text x="50" y="245" font-size="17" fill="var(--muted)">2,2× старт, 3,4× память;</text>
+        <text x="50" y="265" font-size="17" font-weight="600" fill="var(--accent)">140 агентов сразу, код — slop</text>
+      </g>
+      <g>
+        <circle cx="22" cy="322" r="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="22" y="328" font-size="16" font-weight="700" fill="var(--accent)" text-anchor="middle">4</text>
+        <text x="50" y="318" font-size="19" font-weight="700" fill="var(--ink)">Анализ всей программы</text>
+        <text x="50" y="341" font-size="17" fill="var(--muted)">2,3× старт, 4,2× память;</text>
+        <text x="50" y="361" font-size="17" font-weight="600" fill="var(--accent)">сборка Claude Code ~50 с</text>
+      </g>
+      <g>
+        <circle cx="22" cy="418" r="16" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="2"/><text x="22" y="424" font-size="16" font-weight="700" fill="var(--sage)" text-anchor="middle">5</text>
+        <text x="50" y="414" font-size="19" font-weight="700" fill="var(--ink)">Один проход по всему</text>
+        <text x="50" y="437" font-size="17" fill="var(--muted)">сборка 79 с → 17 с;</text>
+        <text x="50" y="457" font-size="17" font-weight="600" fill="var(--sage)">хороший код, готов к выпуску</text>
+      </g>
+    </svg>
+    <div class="cap-hand">Схема конспекта по слайдам 10:23–14:13</div>
+  </div>
+
+  <div class="ver block">
+    <div class="v rv"><div class="k">v1 · 10:23</div><h4>TS → JS → bytecode</h4><p>Типы удаляются, затем компилятор угадывает их по bytecode. Взяли максимум готового кода JavaScriptCore, и это ограничило потолок: всего 2% экономии CPU от типов.</p></div>
+    <div class="v rv"><div class="k">v2 · 10:49</div><h4>Вопрос к агенту</h4><p>Bytecode выбрали «потому что там уже жил наш компилятор, а не потому что это лучшее место».</p></div>
+    <div class="v rv"><div class="k">v3 · 11:07</div><h4>Typed IR</h4><p>В Bun добавили проверку типов (<code>bun check</code>) и попросили Claude её использовать. Цифры выросли, но код оказался некачественным.</p></div>
+    <div class="v rv"><div class="k">v4 · 12:50</div><h4>Flow analysis + 60 проходов + B3</h4><p>Код хороший, но компиляция медленная: пользователи JavaScript вообще не ждут сборки.</p></div>
+    <div class="v ship rv"><div class="k">v5 · 14:13</div><h4>Scan → Link → Walk → Codegen</h4><p>Вместо прогона анализа до стабилизации каждый узел посещается один раз. Сборка Claude Code — меньше 20 секунд.</p></div>
+  </div>
+
+  <div class="split block">
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-1121-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=681s" data-cap="Флаг --trim убирает неиспользуемые части Bun. Третья версия решала, использует ли программа Bun.Archive, так: выписывала все имена свойств программы в текстовый файл и искала в нём слово «Archive».">
+        <img src="frames/f-1121-slide.png" alt="Слайд Does this program use Bun.Archive с кодом на Rust, ищущим строку program-property" loading="lazy">
+      </div>
+      <figcaption><b>Пример slop в версии 3.</b> Любой объект со свойством <code>archive</code> считался признаком использования <code>Bun.Archive</code>. «Мы не можем это выпустить». <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=681s" target="_blank" rel="noopener">▶ 11:21</a></figcaption>
+    </figure>
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-1304-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=784s" data-cap="Время сборки публичной версии Claude Code в четвёртой версии компилятора: 283 с (19 октября), 105 с, 46 с, 33 с (25 октября), затем снова 54 с и 55 с (31 октября и 1 ноября).">
+        <img src="frames/f-1304-slide.png" alt="График Then compiling got slower again: время сборки по датам с 19 октября по 1 ноября" loading="lazy">
+      </div>
+      <figcaption><b>Сборка снова замедлилась.</b> После падения с 283 до 33 секунд время вернулось к 54–55 секундам. Раньше компилятор справлялся за 10–20 секунд. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=784s" target="_blank" rel="noopener">▶ 13:04</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="grid g2 block">
+    <div class="rv">
+      <div class="prompt"><div class="meta"><span>Claude Code · ~/code/WebKit</span><span>Oct 18</span></div>
+        <div class="u">it uses Archive?</div>
+        <div class="u">omfg does the facts thign do a string search</div>
+        <div class="u">over property names</div>
+        <div class="a">Yes, it does a text search over property names.</div>
+        <div class="act">✻ Deleting 127,553 lines…</div></div>
+      <div class="prompt-ru">Диалог со слайда <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=706s" target="_blank" rel="noopener">11:46</a>: после подтверждения агент удаляет 127 553 строки.</div>
+    </div>
+    <div class="rv">
+      <div class="prompt"><div class="meta"><span>Claude Code · ~/code/WebKit</span><span>Nov 2</span></div>
+        <div class="u">Wait, so you did a rewrite and you made it bigger.</div>
+        <div class="u">is the design actually any different, or did we just like write a crap ton of code for no reason?</div></div>
+      <div class="prompt-ru">Слайд <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=841s" target="_blank" rel="noopener">14:01</a>: в четвёртой версии было 900 000 строк, хотя код должен быть заметно меньше. Этот вопрос привёл к пятой версии.</div>
+    </div>
+  </div>
+  <div class="note rv"><b>Ещё две ловушки.</b> На этапе планирования агент обожает писать markdown-документы: 1 500 файлов никто не прочитает <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=715s" target="_blank" rel="noopener">11:55</a>. А при оценке идеи Claude легко убеждает себя, что измерения хорошие, хотя это не так <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=823s" target="_blank" rel="noopener">13:43</a>.</div>
+</section>
+
+<section id="agents" class="wrap">
+  <div class="shead rv"><span class="num">06</span><h2>Долгоживущие субагенты и почасовой scorecard</h2><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=921s" target="_blank" rel="noopener">15:21</a></div>
+  <div class="prose rv">
+    <p>Во время переписывания Bun на Rust Jarred опирался на workflows в Claude Code: на каждый шаг (исследование, план, код, ревью, бенчмарк) запускался новый агент. С новыми моделями он почти полностью перешёл на долгоживущие субагенты: один агент на одну идею, работа длится днями. Агент держит в контексте весь связанный код, тратит меньше ресурсов и просто продолжает работу. Исключение — начальный этап, когда весь код пишется сразу.</p>
+    <p>Многое делалось по схеме «Claude, попробуй эту идею и посмотри, что выйдет». Слабое место — оценка идеи до реализации: агент легко ошибается в оценке эффекта и отговаривает себя. Jarred считает, что этот подход ещё нужно пересмотреть.</p>
+  </div>
+  <div class="split block">
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-1521-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=921s" data-cap="Dynamic workflows (Opus 4.5–4.8): Research → Plan → Write → Review → Benchmark, новый агент на каждый шаг. Subagents (Opus 5.5, Fable 5.2): один агент на идею, работа днями.">
+        <img src="frames/f-1521-slide.png" alt="Слайд Dynamic workflows и Subagents: конвейер шагов против длинных линий агентов" loading="lazy">
+      </div>
+      <figcaption><b>Workflows против субагентов.</b> Конвейер из пяти шагов с новым агентом на каждом шаге сменился одним агентом на идею. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=921s" target="_blank" rel="noopener">▶ 15:21</a></figcaption>
+    </figure>
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-1443-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=883s" data-cap="Long-running continuous work, Trying lots of ideas: 551 идея сработала, 1 364 не помогли, 3 277 отклонили ещё до реализации.">
+        <img src="frames/f-1443-slide.png" alt="Слайд Trying lots of ideas: сетка из 551 сработавшей, 1 364 бесполезных и 3 277 отклонённых идей" loading="lazy">
+      </div>
+      <figcaption><b>Перебор идей.</b> Из 5 192 идей сработала 551, 1 364 не помогли, 3 277 отклонили до реализации. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=883s" target="_blank" rel="noopener">▶ 14:43</a></figcaption>
+    </figure>
+  </div>
+  <div class="split block">
+    <div class="rv">
+      <div class="prompt"><div class="meta"><span>Claude Code · ~/code/WebKit</span><span>Nov 2</span></div>
+        <div class="u">let's setup a /loop 1h to post an hourly update to slack</div>
+        <div class="act">✻ Looping…</div></div>
+      <div class="prompt-ru">Слайд <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=997s" target="_blank" rel="noopener">16:37</a>: раз в час агент публикует в Slack таблицу метрик, сравнивая текущую версию с предыдущей.</div>
+    </div>
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-1652-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1012s" data-cap="The scorecard: одни и те же строки в одном порядке каждый час. bun compile против JIT: старт Claude Code 194 против 430 мс, CPU 633 против 1 815 мс, память 36 против 158 МБ, старт OpenClaw 2,75 против 6,66 с, первый кадр OpenCode 434 против 649 мс, TypeScript 4,2 против 14,5 с.">
+        <img src="frames/f-1652-slide.png" alt="Таблица The scorecard: метрики bun compile и JIT" loading="lazy">
+      </div>
+      <figcaption><b>Scorecard.</b> Одни и те же строки в одном порядке каждый час. На слайде сравнение с JIT; в Slack — с прошлой версией, чтобы сразу видеть рост или падение. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1012s" target="_blank" rel="noopener">▶ 16:52</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="trust" class="wrap">
+  <div class="shead rv"><span class="num">07</span><h2>Как доверять результату</h2><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1036s" target="_blank" rel="noopener">17:16</a></div>
+  <p class="lead rv">Почти все проверки взяты не с потолка: они существовали до проекта, поэтому агент не мог их испортить.</p>
+  <div class="split">
+    <div class="canvas rv" data-mobile-diagram="reflow">
+      <svg viewBox="0 0 320 426" role="img" aria-label="Пять слоёв проверки компилятора" data-mobile-diagram="reflow">
+        <rect x="0" y="0" width="320" height="76" rx="14" fill="var(--sage-soft)"/>
+        <text x="16" y="32" font-size="20" font-weight="700" fill="var(--ink)">1 · Существующие тесты</text>
+        <text x="16" y="60" font-size="16" fill="var(--muted)">Claude Code, WebKit, Bun, Node.js</text>
+        <rect x="0" y="86" width="320" height="76" rx="14" fill="var(--sage-soft)"/>
+        <text x="16" y="118" font-size="20" font-weight="700" fill="var(--ink)">2 · test262</text>
+        <text x="16" y="146" font-size="16" fill="var(--muted)">53 578 тестов стандарта</text>
+        <rect x="0" y="172" width="320" height="76" rx="14" fill="var(--lav-soft)"/>
+        <text x="16" y="204" font-size="20" font-weight="700" fill="var(--ink)">3 · Fuzzilli</text>
+        <text x="16" y="232" font-size="16" fill="var(--muted)">фаззер V8 + типы TypeScript</text>
+        <rect x="0" y="258" width="320" height="76" rx="14" fill="var(--lav-soft)"/>
+        <text x="16" y="290" font-size="20" font-weight="700" fill="var(--ink)">4 · Собственные фаззеры</text>
+        <text x="16" y="318" font-size="16" fill="var(--muted)">352 генератора</text>
+        <rect x="0" y="344" width="320" height="76" rx="14" fill="var(--accent-soft)"/>
+        <text x="16" y="376" font-size="20" font-weight="700" fill="var(--ink)">5 · Бенчмарки</text>
+        <text x="16" y="404" font-size="16" fill="var(--muted)">JetStream, HTTP, TypeScript</text>
+      </svg>
+      <div class="cap-hand">Схема конспекта по слайду <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1036s" target="_blank" rel="noopener">17:16</a></div>
+    </div>
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-1745-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1065s" data-cap="Проверка фаззера: ему дали 31 программу, которую компилятор обрабатывает неверно. С test runner внутри исполняемого файла фаззер нашёл 12 ошибок, сам по себе — 27. Чем больше кода, тем меньше оптимизаций делает компилятор.">
+        <img src="frames/f-1745-slide.png" alt="Слайд Does the fuzzer find bugs: found 12 с test runner и found 27 без него из 31 программы" loading="lazy">
+      </div>
+      <figcaption><b>Проверка самих тестов.</b> Фаззеру дали 31 заведомо сломанную программу. С test runner в исполняемом файле он нашёл 12, без него — 27: лишний код подавляет оптимизации и прячет ошибки. Легко поверить, что тесты ловят баги, когда это не так. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1065s" target="_blank" rel="noopener">▶ 17:45</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="numbers" class="wrap">
+  <div class="shead rv"><span class="num">08</span><h2>Результаты в цифрах</h2><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=318s" target="_blank" rel="noopener">5:18</a></div>
+  <div class="facts">
+    <div class="fact rv"><div class="n">2,2×</div><div class="l">быстрее старт Claude Code: 430 → 194 мс</div></div>
+    <div class="fact rv"><div class="n">4,4×</div><div class="l">меньше памяти: 158 → 36 МБ</div></div>
+    <div class="fact rv"><div class="n">1,6×</div><div class="l">быстрее JIT на JetStream 3</div></div>
+    <div class="fact rv"><div class="n">до 2×</div><div class="l">быстрее CLI-инструменты, чем на JIT Bun</div></div>
+  </div>
+  <div class="split block">
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-0518-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=318s" data-cap="Claude Code в JIT против Claude Code после bun compile, Linux x64: старт 430 → 194 мс (2,2×), память 158 → 36 МБ (4,4×), CPU 1,82 → 0,63 с (2,9×), инструкции 6,4 → 1,5 млрд (4,2×). Память измерена на приглашении ввода, CPU и инструкции — за 5 ходов.">
+        <img src="frames/f-0518-slide.png" alt="Диаграмма Claude Code starts 2.2x faster and uses 4.4x less memory" loading="lazy">
+      </div>
+      <figcaption><b>Claude Code.</b> Старт 2,2×, память 4,4×, CPU 2,9×, инструкции 4,2× в пользу <code>bun compile</code>. Версия уже используется внутри Anthropic. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=318s" target="_blank" rel="noopener">▶ 5:18</a></figcaption>
+    </figure>
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-0540-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=340s" data-cap="Проверка типов одного проекта на одной Linux-машине, development build: TypeScript 7 (Go), все потоки — 2,4 с; TypeScript 6 + bun compile, один поток — 4,2 с; TypeScript 7 (Go), один поток — 4,8 с; TypeScript 6 + Node.js — 13,9 с; TypeScript 6 + JIT Bun — 14,5 с.">
+        <img src="frames/f-0540-slide.png" alt="Диаграмма Type-checking Effect with TypeScript: время проверки типов в пяти конфигурациях" loading="lazy">
+      </div>
+      <figcaption><b>TypeScript против порта на Go.</b> Однопоточный TypeScript 6 после <code>bun compile</code> (4,2 с) обгоняет однопоточный TypeScript 7, переписанный вручную на Go (4,8 с). Многопоточность в AOT-версию ещё не добавили. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=340s" target="_blank" rel="noopener">▶ 5:40</a></figcaption>
+    </figure>
+  </div>
+  <div class="split block">
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-1806-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1086s" data-cap="Command-line tools are up to 2x faster: Prettier (1 файл) в 6,1 раза быстрее Node.js и в 2,6 раза быстрее JIT Bun; UglifyJS медленнее в 2,5 и 2,8 раза. Wall time, Bun canary, MacBook Pro; вывод совпадает с Node.js.">
+        <img src="frames/f-1806-slide.png" alt="Таблица ускорения CLI-инструментов относительно Node.js и JIT Bun" loading="lazy">
+      </div>
+      <figcaption><b>CLI-инструменты.</b> Prettier, marked, Terser, js-beautify, Tailwind, Rollup ускоряются. UglifyJS медленнее: много <code>eval</code> и <code>new Function</code> заставляют работать интерпретатор. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1086s" target="_blank" rel="noopener">▶ 18:06</a></figcaption>
+    </figure>
+    <figure class="fig rv">
+      <div class="shot" data-full="frames/f-2024-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1224s" data-cap="JetStream 3: bun compile 446 баллов, JIT Bun 279, Node.js 203. Каждый столбец — бенчмарк; 52 из 62 быстрее JIT. Учтены 62 из 77 тестов: остальные — 12 WebAssembly, 2 workers и 1 тест, меняющий Object.prototype. После первой итерации — 1,36×.">
+        <img src="frames/f-2024-slide.png" alt="Диаграмма 1.6x faster than the JIT on JetStream 3: 446, 279 и 203 балла" loading="lazy">
+      </div>
+      <figcaption><b>JetStream 3</b> — один из основных бенчмарков JavaScript-движков. 446 баллов против 279 у JIT JavaScriptCore и 203 у Node.js (V8). 52 из 62 бенчмарков быстрее. <a class="watch" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1224s" target="_blank" rel="noopener">▶ 20:24</a></figcaption>
+    </figure>
+  </div>
+  <div class="note rv"><b>Самосборка.</b> Всё это время Claude Code строил <code>bun compile</code>, а Jarred работал в сборке Claude Code, скомпилированной этим же <code>bun compile</code> <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1248s" target="_blank" rel="noopener">20:48</a>.</div>
+</section>
+
+<section id="day" class="wrap">
+  <div class="shead rv"><span class="num">09</span><h2>Что человек делает весь день</h2><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1158s" target="_blank" rel="noopener">19:18</a></div>
+  <div class="split">
+    <div class="tbl-wrap rv" data-mobile-scroll>
+      <table class="tbl">
+        <tr><th>Сообщение</th><th>Сколько раз</th></tr>
+        <tr><td><code>continue</code></td><td class="bad">34×</td></tr>
+        <tr><td><code>hows</code></td><td class="bad">32×</td></tr>
+        <tr><td><code>commit</code></td><td>9×</td></tr>
+        <tr><td><code>sounds good</code></td><td>9×</td></tr>
+        <tr><td><code>laptop died please resume</code></td><td>3×</td></tr>
+      </table>
+      <div class="cap-hand">Около 5 500 сообщений за 46 дней; ноутбук действительно постоянно садился</div>
+    </div>
+    <div class="prose rv">
+      <p><strong>Следить и держать курс.</strong> По существу работа сводится к наводящим вопросам: зачем мы это делаем, можно ли так, нельзя ли быстрее, почему так долго. Claude не спрашивает, должна ли вещь вообще существовать.</p>
+      <p>Слайд <a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1177s" target="_blank" rel="noopener">19:37</a> связывает вопросы с версиями: «зачем через bytecode» → компилятор 2; «нельзя ли просто использовать macro assembler» → компилятор 5; «зачем мы это измеряем» → компилятор 5, переписанный.</p>
+      <p>Модель сама придумывает себе правила и недооценивает, на что способна. Поэтому Jarred регулярно подталкивает её стараться сильнее.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lessons" class="wrap">
+  <div class="shead rv"><span class="num">10</span><h2>Уроки для больших проектов с Claude</h2><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1265s" target="_blank" rel="noopener">21:05</a></div>
+  <div class="checks">
+    <div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+      <div class="txt"><b>Сначала проектируйте проверку.</b> Причём такую, которую модель не сможет обойти: тесты должны существовать до кода и не зависеть от его внутреннего устройства.</div></div>
+    <div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+      <div class="txt"><b>Тестируйте тесты.</b> Дайте фаззеру заведомо сломанные программы и посчитайте, сколько он найдёт.</div></div>
+    <div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+      <div class="txt"><b>Неизмеряемое деградирует.</b> Когда параллельно идёт много работы, без регулярных повторных замеров легко потерять нить.</div></div>
+    <div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+      <div class="txt"><b>Тесты не ловят плохой дизайн.</b> Версия 3 проходила проверки, но искала слово «Archive» в именах свойств. Код всё равно нужно читать.</div></div>
+    <div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+      <div class="txt"><b>Переписывайте вместо рефакторинга.</b> Для большого проекта, который ещё не выпущен, переписать проще, чем рефакторить.</div></div>
+    <div class="check rv"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+      <div class="txt"><b>Будьте амбициозны.</b> Без этого модели приносят улучшения на 0,1% вместо 10%.</div></div>
+  </div>
+
+  <div class="grid g2 block">
+    <div class="card rv"><h3><span class="ic">▶️</span>Попробовать самому</h3><p>Автор предлагает команды, если Bun уже установлен. На слайде указано, что функция выйдет в Bun 1.5.</p>
+      <div class="code"><pre>bun upgrade --canary
+bun compile app.ts</pre></div>
+      <p style="margin-top:10px"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1322s" target="_blank" rel="noopener">22:02</a></p></div>
+    <div class="card rv"><h3><span class="ic">🛠</span>Как применить в своём проекте</h3>
+      <p><strong>Предложение редакции.</strong> Прежде чем поручать агентам большой перенос или переписывание, проверьте, запускаются ли ваши тесты против внешнего интерфейса (CLI, HTTP, бинарник), а не через импорт исходников. Если нет, сначала сделайте такой набор: только он останется независимой проверкой после переписывания.</p>
+      <p>Затем заведите одну таблицу метрик и публикуйте её по расписанию, например через <code>/loop 1h</code> в Claude Code, как показал автор.</p></div>
+  </div>
+</section>
+
+<section id="quotes" class="wrap">
+  <div class="shead rv"><span class="num">❝</span><h2>Цитаты</h2></div>
+  <div class="quotes">
+    <div class="quote rv"><div class="q">«Как только вы переписываете тесты, им уже нельзя по-настоящему доверять».</div>
+      <div class="orig">“As soon as you're rewriting the tests, then you can't really trust the tests anymore.”</div>
+      <div class="m"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=288s" target="_blank" rel="noopener">4:48</a></div></div>
+    <div class="quote rv"><div class="q">«Подход к тому, как это строить, полностью определяется тем, как вы проверите, что всё работает и этому можно доверять».</div>
+      <div class="orig">“The approach you go with for how to build it is entirely driven by how do you verify that it actually is going to work…”</div>
+      <div class="m"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=149s" target="_blank" rel="noopener">2:29</a></div></div>
+    <div class="quote rv"><div class="q">«Очень легко убедить себя, что измерения хорошие, когда они плохие».</div>
+      <div class="orig">“It's really easy to convince yourself that your measurements are good when they're not good.”</div>
+      <div class="m"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=831s" target="_blank" rel="noopener">13:51</a></div></div>
+    <div class="quote rv"><div class="q">«Если не действовать амбициозно, модели начнут приносить улучшения на 0,1% вместо 10%».</div>
+      <div class="orig">“If you don't act ambitiously, then the models will start having 0.1% improvements instead of 10% improvements.”</div>
+      <div class="m"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1302s" target="_blank" rel="noopener">21:42</a></div></div>
+  </div>
+</section>
+
+<section id="timeline" class="wrap">
+  <div class="shead rv"><span class="num">⏱</span><h2>Таймлайн доклада</h2></div>
+  <p class="lead rv">Время ведёт на нужный момент видео, миниатюра открывает слайд крупно.</p>
+  <div class="tl">
+    <div class="tl-item big rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=0s" target="_blank" rel="noopener">0:00</a><h4>PR на несколько миллионов строк</h4></div>
+      <p>Bun, AOT-компилятор и вопрос, как уверенно выпустить код, написанный агентами.</p></div>
+    <div class="tl-item rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=102s" target="_blank" rel="noopener">1:42</a><h4>Пять переписываний за месяц</h4></div>
+      <p>28 547 агентов, каждый цвет на слайде — отдельная версия компилятора; почти выпущенную версию переписали из-за долгой сборки.</p></div>
+    <div class="tl-item rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=147s" target="_blank" rel="noopener">2:27</a><h4>Подход определяет проверка</h4></div>
+      <p>Половина CPU-времени в JS-приложениях уходит на компиляцию по требованию; разница JIT и AOT.</p></div>
+    <div class="tl-item big rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=237s" target="_blank" rel="noopener">3:57</a><h4>Почему не переписать Claude Code на Rust</h4></div>
+      <p>Тесты Bun запускают бинарник, тесты Claude Code импортируют исходники.</p>
+      <div class="tl-thumbs">
+        <div class="shot" data-full="frames/f-0417-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=257s" data-cap="4:17 · Тесты Bun запускают bun: одни и те же тесты проходят на Zig и на Rust."><img src="frames/f-0417.jpg" alt="Миниатюра: Bun's tests run bun" loading="lazy"><span class="badge">4:17</span></div>
+        <div class="shot" data-full="frames/f-0439-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=279s" data-cap="4:39 · Тесты Claude Code импортируют исходники и не запустятся на Rust."><img src="frames/f-0439.jpg" alt="Миниатюра: Claude Code's tests import its source code" loading="lazy"><span class="badge">4:39</span></div>
+      </div></div>
+    <div class="tl-item rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=282s" target="_blank" rel="noopener">4:42</a><h4>В 4 раза меньше памяти, в 2 раза быстрее старт</h4></div>
+      <p>Бенчмарки Claude Code и проверки типов TypeScript против порта на Go.</p>
+      <div class="tl-thumbs">
+        <div class="shot" data-full="frames/f-0518-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=318s" data-cap="5:18 · Claude Code: старт 2,2×, память 4,4×, CPU 2,9×, инструкции 4,2×."><img src="frames/f-0518.jpg" alt="Миниатюра: Claude Code starts 2.2x faster" loading="lazy"><span class="badge">5:18</span></div>
+        <div class="shot" data-full="frames/f-0540-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=340s" data-cap="5:40 · TypeScript 6 + bun compile в один поток обгоняет однопоточный TypeScript 7 на Go."><img src="frames/f-0540.jpg" alt="Миниатюра: Type-checking Effect with TypeScript" loading="lazy"><span class="badge">5:40</span></div>
+      </div></div>
+    <div class="tl-item rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=372s" target="_blank" rel="noopener">6:12</a><h4>Типы как предсказания</h4></div>
+      <p>Компилятор не доверяет типам TypeScript; модели хорошо пишут компиляторы, потому что их легко тестировать.</p></div>
+    <div class="tl-item big rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=417s" target="_blank" rel="noopener">6:57</a><h4>Тесты, написанные до проекта</h4></div>
+      <p>test262, WebKit, Node.js, Bun и Claude Code; две намеренные несовместимости против prototype pollution.</p>
+      <div class="tl-thumbs">
+        <div class="shot" data-full="frames/f-0749-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=469s" data-cap="7:49 · 62 858 тестов дают тот же результат, что и JIT."><img src="frames/f-0749.jpg" alt="Миниатюра: 62,858 tests match the JIT" loading="lazy"><span class="badge">7:49</span></div>
+      </div></div>
+    <div class="tl-item rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=507s" target="_blank" rel="noopener">8:27</a><h4>Три версии должны совпадать</h4></div>
+      <p>JIT, AOT и AOT без типов; 18 454 программ на каждом PR и фаззинг генераторами от Claude.</p>
+      <div class="tl-thumbs">
+        <div class="shot" data-full="frames/f-0816-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=496s" data-cap="8:16 · Любая программа — тест: три режима должны дать одинаковый вывод."><img src="frames/f-0816.jpg" alt="Миниатюра: Any JavaScript program is a test" loading="lazy"><span class="badge">8:16</span></div>
+      </div></div>
+    <div class="tl-item rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=552s" target="_blank" rel="noopener">9:12</a><h4>Сначала пишем пакетом, потом чиним</h4></div>
+      <p>+14,7 млн и −10,2 млн строк за 46 дней; одна сборка на этапе пакетного написания.</p></div>
+    <div class="tl-item big rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=646s" target="_blank" rel="noopener">10:46</a><h4>Когда код оказался slop</h4></div>
+      <p>Версии 1–3: гигабайт памяти, <code>bun check</code>, поиск «Archive» по именам свойств и 1 500 markdown-файлов.</p>
+      <div class="tl-thumbs">
+        <div class="shot" data-full="frames/f-1121-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=681s" data-cap="11:21 · Версия 3 искала слово «Archive» в списке имён свойств программы."><img src="frames/f-1121.jpg" alt="Миниатюра: Does this program use Bun.Archive" loading="lazy"><span class="badge">11:21</span></div>
+      </div></div>
+    <div class="tl-item rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=741s" target="_blank" rel="noopener">12:21</a><h4>140 агентов одновременно</h4></div>
+      <p>Третья версия: весь код пишется сразу, затем Claude Code должен заработать.</p></div>
+    <div class="tl-item rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=786s" target="_blank" rel="noopener">13:06</a><h4>Время сборки и пятая версия</h4></div>
+      <p>Версия 4 собирала Claude Code около 50 секунд; версия 5 — меньше 20.</p>
+      <div class="tl-thumbs">
+        <div class="shot" data-full="frames/f-1304-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=784s" data-cap="13:04 · Время сборки упало с 283 до 33 секунд и снова выросло до 55."><img src="frames/f-1304.jpg" alt="Миниатюра: Then compiling got slower again" loading="lazy"><span class="badge">13:04</span></div>
+        <div class="shot" data-full="frames/f-1443-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=883s" data-cap="14:43 · 551 идея сработала, 1 364 не помогли, 3 277 отклонили до реализации."><img src="frames/f-1443.jpg" alt="Миниатюра: Trying lots of ideas" loading="lazy"><span class="badge">14:43</span></div>
+      </div></div>
+    <div class="tl-item big rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=921s" target="_blank" rel="noopener">15:21</a><h4>Долгоживущие субагенты</h4></div>
+      <p>От workflows с новым агентом на каждом шаге к одному агенту на идею.</p>
+      <div class="tl-thumbs">
+        <div class="shot" data-full="frames/f-1521-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=921s" data-cap="15:21 · Dynamic workflows против субагентов."><img src="frames/f-1521.jpg" alt="Миниатюра: Dynamic workflows и Subagents" loading="lazy"><span class="badge">15:21</span></div>
+      </div></div>
+    <div class="tl-item rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1011s" target="_blank" rel="noopener">16:51</a><h4>Почасовой scorecard и фаззинг</h4></div>
+      <p>Таблица метрик в Slack, пять слоёв проверки, проверка фаззера на сломанных программах.</p>
+      <div class="tl-thumbs">
+        <div class="shot" data-full="frames/f-1652-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1012s" data-cap="16:52 · Scorecard: одни и те же метрики каждый час."><img src="frames/f-1652.jpg" alt="Миниатюра: The scorecard" loading="lazy"><span class="badge">16:52</span></div>
+        <div class="shot" data-full="frames/f-1745-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1065s" data-cap="17:45 · Фаззер нашёл 12 из 31 ошибки с test runner и 27 без него."><img src="frames/f-1745.jpg" alt="Миниатюра: Does the fuzzer find bugs" loading="lazy"><span class="badge">17:45</span></div>
+        <div class="shot" data-full="frames/f-1806-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1086s" data-cap="18:06 · CLI-инструменты быстрее до 2× относительно JIT Bun; UglifyJS медленнее."><img src="frames/f-1806.jpg" alt="Миниатюра: Command-line tools are up to 2x faster" loading="lazy"><span class="badge">18:06</span></div>
+      </div></div>
+    <div class="tl-item rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1146s" target="_blank" rel="noopener">19:06</a><h4>Чем вы на самом деле заняты весь день</h4></div>
+      <p>«continue», наводящие вопросы и просьбы стараться сильнее; результат на JetStream 3.</p>
+      <div class="tl-thumbs">
+        <div class="shot" data-full="frames/f-2024-slide.png" data-href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1224s" data-cap="20:24 · JetStream 3: 446 у bun compile, 279 у JIT Bun, 203 у Node.js."><img src="frames/f-2024.jpg" alt="Миниатюра: 1.6x faster than the JIT on JetStream 3" loading="lazy"><span class="badge">20:24</span></div>
+      </div></div>
+    <div class="tl-item big rv"><div class="tl-head"><a class="tc" href="https://www.youtube.com/watch?v=TvsF67C2F54&t=1236s" target="_blank" rel="noopener">20:36</a><h4>Уроки для больших агентских проектов</h4></div>
+      <p>Проверяемость, тесты для тестов, постоянные замеры, переписывание вместо рефакторинга, амбиции; <code>bun upgrade --canary</code>.</p></div>
+  </div>
+</section>
+
+<footer>
+  Визуальный конспект доклада <b>«How to Ship Millions of Lines of Agent-Written Code»</b> · Jarred Sumner · AI Engineer.<br>
+  Текст и схемы собраны по расшифровке и слайдам видео. <a href="https://www.youtube.com/watch?v=TvsF67C2F54" target="_blank" rel="noopener">Открыть видео ↗</a>
+</footer>
+
+<div id="lb">
+  <span class="close">×</span>
+  <img id="lbimg" src="" alt="">
+  <div class="lbcap" id="lbcap"></div>
+  <a class="lbbtn" id="lbbtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-9 9"/></svg>Смотреть момент в видео</a>
+</div>
+
+<script>
+(function(){
+  var prog=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;prog.style.width=((h.scrollTop)/(h.scrollHeight-h.clientHeight)*100)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+  var navlinks=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var secs=navlinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;navlinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(s){if(s)spy.observe(s);});
+
+  var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap'),lbbtn=document.getElementById('lbbtn');
+  document.querySelectorAll('.shot[data-full]').forEach(function(s){
+    s.addEventListener('click',function(){
+      lbimg.src=s.getAttribute('data-full');
+      lbimg.alt=(s.querySelector('img')||{}).alt||'';
+      lbcap.textContent=s.getAttribute('data-cap')||'';
+      var href=s.getAttribute('data-href');
+      if(href){lbbtn.href=href;lbbtn.style.display='inline-flex';}else{lbbtn.style.display='none';}
+      lb.classList.add('on');
+    });
+  });
+  function close(){lb.classList.remove('on');lbimg.src='';}
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('close'))close();});
+  lbbtn.addEventListener('click',function(e){e.stopPropagation();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+
+  document.querySelectorAll('.check').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('done');});});
+})();
+</script>
+</body>
+</html>
